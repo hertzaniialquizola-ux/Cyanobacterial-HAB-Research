@@ -1,0 +1,24 @@
+NLA 2022 lakes with same-week satellite values: n = 340; >= 1 ug/L: 56; detectable: 184
+
+== Pooled (all regions together; the figure already in the paper) ==
+  log10 cell density                 AUC = 0.860  (bootstrap 95% CI 0.796-0.913)
+  share >= 20k cells/mL (primary)    AUC = 0.827  (bootstrap 95% CI 0.770-0.879)
+  max DN                             AUC = 0.863  (bootstrap 95% CI 0.802-0.920)
+  Spearman (log10 cells vs micx) = 0.50;  pooled r^2 (log10 cells vs log10(micx+0.05)) = 0.34
+
+== Spatial blocks: k-means on lat/lon, K = 6, 20 random partitions ==
+  (High-microcystin lakes are concentrated: most sit in one Northern Plains block, so a per-block AUC is stable only there.
+   The block-CENTRED AUC subtracts each block's mean index, which removes regional differences but keeps every lake.)
+  log10 cell density                 block-centred AUC: mean 0.780 (partitions 0.766-0.787); largest-positive block alone: mean 0.804 (n ~94 lakes, ~42 positives)
+  share >= 20k cells/mL (primary)    block-centred AUC: mean 0.746 (partitions 0.729-0.753); largest-positive block alone: mean 0.771 (n ~94 lakes, ~42 positives)
+  max DN                             block-centred AUC: mean 0.786 (partitions 0.772-0.791); largest-positive block alone: mean 0.792 (n ~94 lakes, ~42 positives)
+  bootstrap 95% CI, block-centred AUC of log10 cell density (partition 0): 0.708-0.853
+
+  Within-block r^2 (log10 cells vs log10 microcystin), all blocks: size-weighted mean 0.23; block range 0.03-0.44
+  Within-block Spearman, all blocks: size-weighted mean 0.36; block range 0.11-0.54
+
+== Reading these numbers ==
+  * The block-centred AUC is the fairer figure for 'does the index rank lakes within a region?'. Quote it next to the pooled AUC.
+  * Lake-visit r^2 is a lake-scale agreement with a single-day grab sample. It is NOT the county-year reliability used in the
+    measurement-error simulation (county mean over a year, many lakes, many weeks), which is unmeasured. It does show the
+    index is a noisy proxy for toxin at a lake and a day, and that a reliability of 0.3-0.5 is not an extreme assumption.

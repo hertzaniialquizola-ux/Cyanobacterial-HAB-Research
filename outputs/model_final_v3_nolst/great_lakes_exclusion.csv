@@ -1,0 +1,10 @@
+"model","term","n_rows","n_counties","RR","lo95","hi95"
+"Primary: Full sample","expo_z",6675,1015,0.996816873515533,0.976507912652722,1.01753928953694
+"Falsification, current-year: Full sample","expo_z",5574,981,1.010199844136,0.984983066454417,1.03601562208748
+"Falsification, NEXT-year: Full sample","lead_z",5574,981,0.980893989934623,0.956678793514526,1.00575315960587
+"Primary: Excluding Great-Lakes-only counties (A)","expo_z",6619,1007,0.996727720898654,0.976296690605628,1.01757806570455
+"Falsification, current-year: Excluding Great-Lakes-only counties (A)","expo_z",5526,973,1.00949798006375,0.984196547724373,1.03540361052281
+"Falsification, NEXT-year: Excluding Great-Lakes-only counties (A)","lead_z",5526,973,0.981797640648802,0.957475408038265,1.00676832661329
+"Primary: Excluding all near-shore counties (B)","expo_z",6591,1003,0.998236280730922,0.977651373561614,1.01924434656651
+"Falsification, current-year: Excluding all near-shore counties (B)","expo_z",5502,969,1.01133127301576,0.98584416258349,1.03743180592275
+"Falsification, NEXT-year: Excluding all near-shore counties (B)","lead_z",5502,969,0.981648894784221,0.957194676205943,1.00675675762379

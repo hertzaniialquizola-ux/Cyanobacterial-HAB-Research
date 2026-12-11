@@ -1,0 +1,53 @@
+Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+Loading required package: Matrix
+Simulation inputs: 978 counties (real set), 3081 graph nodes, baseline log-rate -0.040
+
+Real kidney data: 978 counties, 214 hidden by CDC (21.9%)
+  part a, method drop ...
+  part a, method sub5 ...
+  part a, method censored ...
+  part a, method subexp ...
+  part a, method mi ...
+
+Part (b): also hiding 173 counties with observed counts 10 to 19; 39.6% now hidden.
+  part b, method drop ...
+  part b, method sub5 ...
+  part b, method censored ...
+  part b, method subexp ...
+  part b, method mi ...
+ part   method pct_hidden n_used    rr     lo    hi diff_vs_ref_pct width_ratio
+    a     drop      21.88    764 1.025 0.9814 1.070         -0.9632      1.0156
+    a     sub5      21.88    978 1.041 0.9980 1.086          0.5965      0.9877
+    a censored      21.88    978 1.035 0.9915 1.080          0.0000      1.0000
+    a   subexp      21.88    978 1.028 0.9883 1.070         -0.6108      0.9329
+    a       mi      21.88    978 1.037 0.9955 1.081          0.2385      0.9613
+    b     drop      39.57    591 1.029 0.9813 1.078         -0.5956      1.1041
+    b     sub5      39.57    978 1.066 1.0083 1.127          2.9827      1.3060
+    b censored      39.57    978 1.036 0.9903 1.084          0.1332      1.0616
+    b   subexp      39.57    978 1.033 0.9946 1.073         -0.1593      0.8903
+    b       mi      39.57    978 1.032 0.9913 1.074         -0.2702      0.9422
+ excl1   ok
+ FALSE TRUE
+ FALSE TRUE
+ FALSE TRUE
+ FALSE TRUE
+ FALSE TRUE
+ FALSE TRUE
+  TRUE TRUE
+ FALSE TRUE
+ FALSE TRUE
+ FALSE TRUE
+
+Saved outputs/sim/real01_results.csv
+Reference = part (a) interval-censored fit (RR 1.035, 0.992 to 1.080).

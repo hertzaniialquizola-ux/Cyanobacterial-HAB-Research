@@ -79,7 +79,12 @@ for i, rw in d.iterrows():
         for kk, vv in m.items(): rec[f"{lab}_{kk}"] = vv
     rows.append(rec)
     if (i + 1) % 100 == 0: print(f"  {i+1}/{len(d)}", flush=True)
-M = pd.DataFrame(rows); M.to_csv(OUT / "nla2022_matched.csv", index=False)
+M = pd.DataFrame(rows)
+# Identical pixel values give mathematically tied metrics (e.g. 178 lakes at log10 cells = 3.8), but floating-point noise splits the
+# ties and then AUC/Spearman depend on the computer (AUC 0.860 vs 0.864 vs 0.869). Round to 6 decimals so ties are real ties.
+for c in M.columns:
+    if c.startswith(("same_", "pm1wk_")) and c.split("_", 1)[1] != "n_valid": M[c] = M[c].round(6)
+M.to_csv(OUT / "nla2022_matched.csv", index=False)
 
 from scipy.stats import spearmanr
 def auc(y, s):

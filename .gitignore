@@ -10,6 +10,7 @@
 !/scripts/
 !/outputs/
 !/data/
+!/docs/
 
 # outputs/: only small derived tables, the county adjacency graph, and the figure script
 /outputs/*
@@ -26,10 +27,15 @@
 !/outputs/sdwis_test/
 !/outputs/model_mi/
 !/outputs/figures/
+!/outputs/sim/
 /outputs/model_mi/*
 !/outputs/model_mi/county_graph.adj
 /outputs/figures/*
 !/outputs/figures/make_figures.py
+
+# docs/: only the suppression-benchmark protocol (cited in the paper's Supplement S6)
+/docs/*
+!/docs/suppression_benchmark_protocol_DRAFT.md
 
 # data/: raw data are never committed (see data/README.md for how to obtain them)
 /data/*
